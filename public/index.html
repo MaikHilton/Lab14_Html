@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР №14: Доступність та валідація</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Пропустити навігацію</a>
+
+    <header role="banner">
+        <button id="menuButton" class="btn hidden" aria-label="Відкрити головне меню">☰ Меню</button>
+        <h1>Мій ІТ Блог</h1>
+    </header>
+
+    <div class="container">
+        <aside id="sidebar" class="sidebar" aria-labelledby="sidebar-title">
+            <h3 id="sidebar-title">Категорії</h3>
+            <nav aria-label="Категорії блогу">
+                <ul>
+                    <li>💻 Frontend (React, Vue, TS)</li>
+                    <li>⚙️ Backend (Node.js, Python, SQL)</li>
+                    <li>☁️ DevOps (Docker, AWS)</li>
+                    <li>🤖 AI & ML (Neural Networks)</li>
+                    <li>🛡️ Security (Encryption, Auth)</li>
+                </ul>
+            </nav>
+
+            <hr>
+
+            <section class="subscription" aria-labelledby="sub-title">
+                <h4 id="sub-title">Підписка на новини</h4>
+                <form id="subscribeForm" novalidate>
+                    <div class="form-group">
+                        <label for="email">Ваш Email:</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            aria-required="true" 
+                            aria-invalid="false" 
+                            aria-errormessage="email-error"
+                            placeholder="mail@example.com"
+                        >
+                        <span id="email-error" class="error-message" role="alert"></span>
+                    </div>
+                    <button type="submit" class="btn">Підписатися</button>
+                </form>
+            </section>
+        </aside>
+
+        <main id="main-content">
+            <div class="toolbar" role="toolbar" aria-label="Інструменти керування постами">
+                <button id="reload-posts" class="btn" aria-label="Оновити список постів">🔄 Оновити</button>
+                
+                <span id="status-text" class="status" aria-live="polite">Очікування...</span>
+            </div>
+            
+            <section id="blog-posts" class="posts-grid" aria-label="Стрічка публікацій">
+                </section>
+        </main>
+    </div>
+
+    <script type="module" src="../dist/main.js"></script>
+</body>
+</html>
